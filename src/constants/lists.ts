@@ -56,7 +56,7 @@ export const lists: ListSection[] = [
 		items: [
 			{ text: "Tunnel Tops (w/ coffee from Il Parco), Presidio" },
 			{ text: "Imperial Tea Court, Embarcadero" },
-			{ text: "Green Apple Books, Inner Richmond" },
+			{ text: "Black Bird Bookstore and Cafe, Outer Sunset" },
 			{ text: "TBD Izayaka, Union Square" },
 			{ text: "Soon and Soon, Chinatown" },
 			{ text: "The Interval, Fort Mason" },
