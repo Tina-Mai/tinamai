@@ -16,7 +16,7 @@ import seals from "@/assets/35mm/seals.jpg";
 import seine from "@/assets/35mm/seine.jpg";
 import sevenSisters from "@/assets/35mm/seven-sisters.jpg";
 import studio from "@/assets/35mm/studio.jpg";
-import trolley from "@/assets/35mm/trolley.jpg";
+import fairground from "@/assets/35mm/fairground.jpg";
 import utv from "@/assets/35mm/utv.jpg";
 import vegetables from "@/assets/35mm/vegetables.jpg";
 import tea from "@/assets/35mm/tea.jpg";
@@ -36,30 +36,30 @@ interface FilmPic {
 
 export const pics: FilmPic[] = [
 	{ imgSrc: chengdu, alt: "chengdu", filmStock: "portra 400" },
-	{ imgSrc: flyingCar, alt: "flying car", filmStock: "fujifilm 400" },
-	{ imgSrc: sevenSisters, alt: "seven sisters", filmStock: "kodak gold 200" },
+	{ imgSrc: vegetables, alt: "vegetables", filmStock: "fujifilm 400" },
 	{ imgSrc: backpack, alt: "backpack", filmStock: "portra 400" },
+	{ imgSrc: flyingCar, alt: "flying car", filmStock: "fujifilm 400" },
 	{ imgSrc: utv, alt: "utv", filmStock: "kodak gold 200" },
-	{ imgSrc: confused, alt: "confused", filmStock: "kodak gold 200" },
 	{ imgSrc: dumplings, alt: "dumplings", filmStock: "portra 400" },
 	{ imgSrc: pointReyes, alt: "point reyes", filmStock: "portra 400" },
 	{ imgSrc: robot, alt: "robot", filmStock: "portra 400" },
-	{ imgSrc: neo, alt: "neo", filmStock: "portra 400" },
-	{ imgSrc: lab, alt: "lab", filmStock: "portra 160" },
 	{ imgSrc: roof, alt: "roof", filmStock: "portra 400" },
-	{ imgSrc: vegetables, alt: "vegetables", filmStock: "fujifilm 400" },
+	{ imgSrc: lab, alt: "lab", filmStock: "portra 160" },
+	{ imgSrc: neo, alt: "neo", filmStock: "portra 400" },
+	{ imgSrc: sevenSisters, alt: "seven sisters", filmStock: "kodak gold 200" },
 	{ imgSrc: market, alt: "market", filmStock: "fujifilm 400" },
-	{ imgSrc: oxford, alt: "oxford", filmStock: "kodak gold 200" },
-	{ imgSrc: contrary, alt: "contrary", filmStock: "portra 400" },
-	{ imgSrc: peacock, alt: "peacock", filmStock: "portra 400" },
 	{ imgSrc: seine, alt: "seine", filmStock: "kodak gold 200" },
 	{ imgSrc: studio, alt: "studio", filmStock: "kodak gold 200" },
 	{ imgSrc: charlotte, alt: "charlotte", filmStock: "kodak gold 200" },
+	{ imgSrc: oxford, alt: "oxford", filmStock: "kodak gold 200" },
+	{ imgSrc: contrary, alt: "contrary", filmStock: "portra 400" },
+	{ imgSrc: peacock, alt: "peacock", filmStock: "portra 400" },
 	{ imgSrc: tea, alt: "tea", filmStock: "kodak gold 200" },
 	{ imgSrc: river, alt: "river", filmStock: "portra 400" },
 	{ imgSrc: storefront, alt: "storefront", filmStock: "kodak gold 200" },
 	{ imgSrc: donkey, alt: "donkey", filmStock: "kodak gold 200" },
 	{ imgSrc: naples, alt: "naples", filmStock: "kodak gold 200" },
-	{ imgSrc: trolley, alt: "trolley", filmStock: "kodak gold 200" },
+	{ imgSrc: fairground, alt: "fairground", filmStock: "portra 400" },
 	{ imgSrc: seals, alt: "seals", filmStock: "portra 400" },
+	{ imgSrc: confused, alt: "confused", filmStock: "kodak gold 200" },
 ];
