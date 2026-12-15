@@ -6,6 +6,18 @@ import { motion } from "framer-motion";
 import Link from "../Global/Link";
 import nameLogo from "../../assets/name.svg";
 
+const linkGroups = [
+	{
+		title: "ON HERE",
+		links: [
+			{ name: "writing", url: "/writing" },
+			{ name: "lists", url: "/lists" },
+			{ name: "35mm", url: "/35mm" },
+		],
+	},
+	{ title: "ELSEWHERE", links: socials },
+];
+
 const Intro = () => {
 	return (
 		<div className="space-y-10">
@@ -21,34 +33,22 @@ const Intro = () => {
 						<Image src="/profile.jpg" alt="Tina Mai" height={180} width={135} quality={85} priority={true} itemProp="image" />
 					</motion.li>
 
-					{/* nav */}
-					<div className="space-y-3">
-						<motion.li variants={animations.itemVariants} className="body">
-							<ScrambleText text="ON HERE" />
-						</motion.li>
-						<div className="sm:block gap-1 flex flex-wrap">
-							<motion.li variants={animations.itemVariants} key={null}>
-								<Link text="lists" href="/lists" className="pr-5 space-x-1" />
-							</motion.li>
-							<motion.li variants={animations.itemVariants} key={null}>
-								<Link text="35mm" href="/35mm" className="pr-5 space-x-1" />
-							</motion.li>
-						</div>
-					</div>
-
-					{/* social links */}
-					<div className="space-y-3">
-						<motion.li variants={animations.itemVariants} className="body">
-							<ScrambleText text="ELSEWHERE" />
-						</motion.li>
-						<div className="sm:block gap-1 flex flex-wrap">
-							{socials.map((social, index) => (
-								<motion.li variants={animations.itemVariants} key={social.name}>
-									<Link text={social.name} href={social.url} className="pr-5 space-x-1" />
-								</motion.li>
-							))}
-						</div>
-					</div>
+					<li className="grid grid-cols-2 sm:grid-cols-1 gap-10">
+						{linkGroups.map(({ title, links }) => (
+							<div key={title} className="space-y-3">
+								<motion.div variants={animations.itemVariants}>
+									<ScrambleText text={title} />
+								</motion.div>
+								<ul>
+									{links.map(({ name, url }) => (
+										<motion.li variants={animations.itemVariants} key={name}>
+											<Link text={name} href={url} className="space-x-1" />
+										</motion.li>
+									))}
+								</ul>
+							</div>
+						))}
+					</li>
 				</motion.ul>
 			</motion.div>
 		</div>

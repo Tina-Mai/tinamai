@@ -19,6 +19,14 @@ body:has(.film-page) {
 	background: #f4f2f6;
 }
 
+/* set by components/Global/Cursor while the custom cursor is showing. !important on every element
+   because links, buttons and libraries (like Swiper) set their own cursor, which would bring the
+   system one back over the custom one */
+html.custom-cursor,
+html.custom-cursor * {
+	cursor: none !important;
+}
+
 @layer base {
 	.body {
 		@apply font-mono text-sm;

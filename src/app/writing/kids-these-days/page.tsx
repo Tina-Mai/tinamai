@@ -3,6 +3,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import ScrambleText from "@/components/Global/ScrambleText";
 import Link from "@/components/Global/Link";
+import BackToHome from "@/components/Global/BackToHome";
 import coverImg from "@/assets/kids-these-days/cover.jpeg";
 
 export default function KidsTheseDays() {
@@ -13,7 +14,7 @@ export default function KidsTheseDays() {
 				{/* text */}
 				<div className="vertical h-full justify-between items-center w-full sm:w-1/2 px-10 sm:px-10 sm:py-7 gap-10 sm:gap-0">
 					<motion.a href="/" className="body" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-						<ScrambleText text="[ ← back to home ]" />
+						<BackToHome />
 					</motion.a>
 					<motion.div className="font-serif vertical gap-3 sm:gap-5" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}>
 						<h1 className="text-5xl sm:text-6xl font-monoDisplay font-medium uppercase">Kids These Days</h1>

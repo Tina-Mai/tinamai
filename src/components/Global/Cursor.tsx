@@ -1,66 +1,56 @@
-import React, { useEffect, useRef } from "react";
+"use client";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import cursor from "@/assets/cursor.svg";
 
-type CursorProps = {
-	color?: "white" | "black";
-};
+let last: { x: number; y: number } | null = null;
 
-const Cursor = ({ color = "white" }: CursorProps) => {
-	const cursorRef = useRef<HTMLImageElement>(null); // use ref to directly manipulate the DOM element
+export default function Cursor({ color = "white" }: { color?: "white" | "black" }) {
+	const ref = useRef<HTMLImageElement>(null);
 
 	useEffect(() => {
-		// function to move the cursor
-		const moveCursor = (e: MouseEvent) => {
-			if (cursorRef.current) {
-				const x = e.clientX;
-				const y = e.clientY;
+		const img = ref.current;
+		if (!img) return;
+		const root = document.documentElement;
 
-				// update cursor position and ensure it's visible
-				cursorRef.current.style.left = `${x}px`;
-				cursorRef.current.style.top = `${y}px`;
-				cursorRef.current.style.display = "block";
-			}
+		const place = (x: number, y: number) => {
+			img.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+			img.style.visibility = "visible";
+			root.classList.add("custom-cursor");
+			last = { x, y };
+		};
+		const hide = () => {
+			img.style.visibility = "hidden";
+			root.classList.remove("custom-cursor");
+			last = null;
 		};
 
-		// function to hide the cursor on mouse out
-		const handleMouseOut = (e: MouseEvent) => {
-			if (cursorRef.current && (!e.relatedTarget || e.relatedTarget === null)) {
-				cursorRef.current.style.display = "none";
-			}
-		};
+		const onMove = (e: PointerEvent) => (e.pointerType === "mouse" ? place(e.clientX, e.clientY) : hide());
+		const onOut = (e: PointerEvent) => !e.relatedTarget && hide(); // no relatedTarget: the pointer left the window
 
-		// add event listeners if the device does not support touch events
-		if (!("ontouchstart" in window || navigator.maxTouchPoints)) {
-			document.addEventListener("mousemove", moveCursor);
-			document.addEventListener("mouseout", handleMouseOut);
-		}
-
+		if (last) place(last.x, last.y);
+		document.addEventListener("pointermove", onMove);
+		document.addEventListener("pointerdown", onMove);
+		document.addEventListener("pointerout", onOut);
 		return () => {
-			// clean up event listeners
-			document.removeEventListener("mousemove", moveCursor);
-			document.removeEventListener("mouseout", handleMouseOut);
+			document.removeEventListener("pointermove", onMove);
+			document.removeEventListener("pointerdown", onMove);
+			document.removeEventListener("pointerout", onOut);
+			img.style.visibility = "hidden";
+			root.classList.remove("custom-cursor"); // keep `last` so the next page's cursor picks up from here
 		};
 	}, []);
 
 	return (
 		<Image
-			ref={cursorRef}
+			ref={ref}
 			src={cursor}
-			alt="cursor"
+			alt=""
+			aria-hidden
 			width={32}
 			height={32}
-			style={{
-				position: "fixed",
-				left: "0px",
-				top: "0px",
-				zIndex: 9999, // custom cursor must sit above all page content
-				pointerEvents: "none", // ensure the image does not interfere with other elements
-				display: "none", // start with cursor hidden
-				filter: color === "black" ? "invert(1)" : undefined, // svg is white by default; invert for light backgrounds
-			}}
+			loading="eager" // a lazy image would still be loading the first time the cursor appears
+			className={`pointer-events-none fixed left-0 top-0 z-[9999] invisible will-change-transform ${color === "black" ? "invert" : ""}`}
 		/>
 	);
-};
-
-export default Cursor;
+}

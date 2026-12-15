@@ -8,6 +8,7 @@ import { EffectCards } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/effect-cards";
+import BackToHome from "@/components/Global/BackToHome";
 import Cursor from "@/components/Global/Cursor";
 import ScrambleText from "@/components/Global/ScrambleText";
 import { pics } from "@/constants/35mm";
@@ -79,7 +80,7 @@ function GridCell({ pic, label, dimmed, onClick, onMouseEnter, onMouseLeave }: {
 			onMouseEnter={onMouseEnter}
 			onMouseLeave={onMouseLeave}
 			aria-label={`view ${pic.alt} in stack`}
-			className="group vertical gap-3 cursor-none outline-none"
+			className="group vertical gap-3 outline-none"
 		>
 			<span className="self-start text-zinc-400 transition-colors duration-300 group-hover:text-zinc-800">{label}.</span>
 			<div className="flex h-48 w-full items-center justify-center">
@@ -173,20 +174,20 @@ export default function Film() {
 	}, []);
 
 	return (
-		<div style={{ cursor: "none" }} className="film-page overflow-x-clip">
+		<div className="film-page overflow-x-clip">
 			<Cursor color="black" />
 			<div className="vertical min-h-[100dvh] w-full center-v center-h justify-between overflow-x-clip bg-light text-zinc-800 p-8 font-mono text-sm">
 				<div className="horizontal w-full justify-between">
 					<motion.a href="/" className="body self-start" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-						<ScrambleText text="[ ← back to home ]" />
+						<BackToHome />
 					</motion.a>
 
 					<div className="horizontal gap-2">
-						<button onClick={() => setView("stack")} aria-pressed={view === "stack"} className="body cursor-none outline-none">
+						<button onClick={() => setView("stack")} aria-pressed={view === "stack"} className="body outline-none">
 							<ScrambleText className={view === "stack" ? "" : "text-zinc-400 hover:text-zinc-800 transition-colors duration-300"} text={view === "stack" ? "[ stack ]" : "stack"} />
 						</button>
 						<span className="text-zinc-400">/</span>
-						<button onClick={() => setView("grid")} aria-pressed={view === "grid"} className="body cursor-none outline-none">
+						<button onClick={() => setView("grid")} aria-pressed={view === "grid"} className="body outline-none">
 							<ScrambleText className={view === "grid" ? "" : "text-zinc-400 hover:text-zinc-800 transition-colors duration-300"} text={view === "grid" ? "[ grid ]" : "grid"} />
 						</button>
 					</div>
@@ -267,7 +268,7 @@ export default function Film() {
 									onClick={() => swiperRef.current?.slidePrev()}
 									aria-label="previous photo"
 									disabled={index === 0}
-									className={`body flex size-11 -m-[13px] cursor-none items-center justify-center outline-none transition-[color,opacity] duration-300 hover:text-zinc-500 ${
+									className={`body flex size-11 -m-[13px] items-center justify-center outline-none transition-[color,opacity] duration-300 hover:text-zinc-500 ${
 										index === 0 ? "pointer-events-none opacity-0" : "opacity-100"
 									}`}
 								>
@@ -280,7 +281,7 @@ export default function Film() {
 									onClick={() => swiperRef.current?.slideNext()}
 									aria-label="next photo"
 									disabled={index === pics.length - 1}
-									className={`body flex size-11 -m-[13px] cursor-none items-center justify-center outline-none transition-[color,opacity] duration-300 hover:text-zinc-500 ${
+									className={`body flex size-11 -m-[13px] items-center justify-center outline-none transition-[color,opacity] duration-300 hover:text-zinc-500 ${
 										index === pics.length - 1 ? "pointer-events-none opacity-0" : "opacity-100"
 									}`}
 								>
