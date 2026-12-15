@@ -16,7 +16,7 @@ body {
 
 html:has(.film-page),
 body:has(.film-page) {
-	background: #e8e7e8;
+	background: #f4f2f6;
 }
 
 @layer base {

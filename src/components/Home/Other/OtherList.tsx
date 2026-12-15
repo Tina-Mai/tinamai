@@ -15,8 +15,7 @@ const Item2 = () => (
 	<motion.li variants={animations.itemVariants}>
 		<p className="text-slate-500">02</p>
 		<div className="pb-5">
-			<p className="inline">published in the</p> <Link text="New York Times" href="https://x.com/AppleFilms/status/1494089759546744832" />{" "}
-			<p className="inline">@ 16, youngest recipient of the Atlanta Review International Poetry Award, + some other awards for writing</p>
+			<p className="inline">published in the NYT @ 16, youngest recipient of the Atlanta Review International Poetry Award, + some other awards for writing</p>
 		</div>
 		<div>(english is my third language so writing was my first way of proving i can get really good at something)</div>
 	</motion.li>
