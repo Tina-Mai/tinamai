@@ -13,7 +13,7 @@ export type EssayProps = {
 	subtitle?: string;
 	date: string;
 	publication?: { name: string; href: string };
-	cover?: { src: StaticImageData; alt: string };
+	cover?: { src: StaticImageData; alt: string; caption?: ReactNode };
 	footer?: ReactNode;
 	children: ReactNode;
 };
