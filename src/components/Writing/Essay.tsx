@@ -4,6 +4,7 @@ import type { StaticImageData } from "next/image";
 import { motion, type Variants } from "framer-motion";
 import { Newsreader } from "next/font/google";
 import ArrowLabel from "@/components/Global/ArrowLabel";
+import Breadcrumb from "@/components/Global/Breadcrumb";
 import ExternalLink from "./ExternalLink";
 import Figure from "./Figure";
 
@@ -27,9 +28,14 @@ const drop: Variants = { hidden: { opacity: 0, y: -12 }, show: { opacity: 1, y: 
 export default function Essay({ title, subtitle, date, publication, cover, footer, children }: EssayProps) {
 	return (
 		<motion.article variants={sequence} initial="hidden" animate="show" className={`${serif.className} max-w-[34rem] text-[18px]`}>
-			<motion.a variants={drop} href="/writing" className="body inline-block pb-8">
-				<ArrowLabel arrow="left" text="writing" />
-			</motion.a>
+			<motion.div variants={drop} className="pb-8">
+				<Breadcrumb
+					trail={[
+						{ text: "home", href: "/" },
+						{ text: "writing", href: "/writing" },
+					]}
+				/>
+			</motion.div>
 
 			<motion.header variants={drop} className="tracking-[-0.015em]">
 				<h1 className="text-[26px] leading-snug">{title}</h1>
