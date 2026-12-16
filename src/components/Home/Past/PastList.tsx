@@ -7,7 +7,7 @@ const Item1 = () => (
 	<motion.li variants={animations.itemVariants}>
 		<p className="text-slate-500">01</p>
 		<div>
-			<p className="inline">founding team @</p> <Link text="Valthos" href="https://valthos.com/" />
+			<p className="inline">founding engineer @</p> <Link text="Valthos" href="https://valthos.com/" />
 			<p className="inline">, building the operating system for biodefense. we develop frontier AI systems that identify biological threats and design medical countermeasures in real time.</p>
 		</div>
 	</motion.li>
