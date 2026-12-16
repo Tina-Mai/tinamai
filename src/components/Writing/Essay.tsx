@@ -19,7 +19,7 @@ export type EssayProps = {
 
 export type EssayMeta = Omit<EssayProps, "children">;
 
-const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"] });
+const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], adjustFontFallback: false, fallback: ["Georgia", "serif"] });
 
 const sequence: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } };
 const drop: Variants = { hidden: { opacity: 0, y: -12 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } } };

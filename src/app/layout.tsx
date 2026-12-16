@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Inter } from "next/font/google";
+import { openGraph, twitter } from "@/constants/metadata";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -22,37 +23,8 @@ export const metadata: Metadata = {
 		address: false,
 		telephone: false,
 	},
-	openGraph: {
-		title: title,
-		description: description,
-		siteName: title,
-		type: "website",
-		locale: "en_US",
-		images: [
-			{
-				url: "/opengraph-image.png",
-				width: 1200,
-				height: 630,
-				alt: "Tina Mai",
-				type: "image/png",
-			},
-		],
-		url: "https://tinabmai.com",
-	},
-	twitter: {
-		title: title,
-		description: description,
-		images: [
-			{
-				url: "/twitter-image.png",
-				width: 1200,
-				height: 630,
-				alt: "Tina Mai",
-				type: "image/png",
-			},
-		],
-		card: "summary_large_image",
-	},
+	openGraph,
+	twitter,
 	robots: {
 		index: true,
 		follow: true,
