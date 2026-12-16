@@ -27,7 +27,7 @@ const drop: Variants = { hidden: { opacity: 0, y: -12 }, show: { opacity: 1, y: 
 
 export default function Essay({ title, subtitle, date, publication, cover, footer, children }: EssayProps) {
 	return (
-		<motion.article variants={sequence} initial="hidden" animate="show" className={`${serif.className} max-w-[34rem] text-[18px]`}>
+		<motion.article variants={sequence} initial="hidden" animate="show" className={`${serif.className} relative max-w-[34rem] text-[18px]`}>
 			<motion.div variants={drop} className="pb-8">
 				<Breadcrumb
 					trail={[
