@@ -17,7 +17,7 @@ const Item2 = () => (
 		<div className="pb-5">
 			<p className="inline">published in the NYT @ 16, youngest recipient of the Atlanta Review International Poetry Award, + some other awards for writing</p>
 		</div>
-		<div>(english is my third language so writing was my first way of proving i can get really good at something)</div>
+		<div>(english was my third language so writing was my first way of proving i can get really good at something)</div>
 	</motion.li>
 );
 

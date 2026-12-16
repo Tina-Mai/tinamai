@@ -1,5 +1,4 @@
 'use client';
-import { useRef } from 'react';
 import { useScramble } from 'use-scramble';
 
 function ScrambleText({
@@ -24,8 +23,6 @@ function ScrambleText({
 }) {
     const { speed = 0.8, tick = 1, step = 2.3, scramble = 10, chance = 0.8, overdrive = false } = settings;
 
-    const ref = useRef(null);
-
     const scrambleSettings = {
         text,
         speed,
@@ -38,12 +35,12 @@ function ScrambleText({
 
     const { ref: scrambleRef, replay } = useScramble(scrambleSettings);
 
-    const setRef = (node: any) => {
-        scrambleRef.current = node;
-        ref.current = node;
-    };
-
-    return <p ref={setRef} onMouseOver={replayOn ? replay : undefined} onFocus={replayOn ? replay : undefined} className={`body ${className}`} />;
+    // Safari drops a click if the text node under mousedown gets replaced, so only the <p> is hit-tested
+    return (
+        <p onMouseOver={replayOn ? replay : undefined} onFocus={replayOn ? replay : undefined} className={`body ${className}`}>
+            <span ref={scrambleRef} className="pointer-events-none" />
+        </p>
+    );
 }
 
 export default ScrambleText;

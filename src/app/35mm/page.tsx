@@ -85,7 +85,7 @@ function GridCell({ pic, label, dimmed, onClick, onMouseEnter, onMouseLeave }: {
 			<div className="flex h-48 w-full items-center justify-center">
 				<div
 					style={{ aspectRatio: `${pic.imgSrc.width} / ${pic.imgSrc.height}` }}
-					className={`relative h-full max-w-full transition-[filter] delay-150 duration-300 ${dimmed ? "blur-[2px] grayscale" : ""}`}
+					className={`relative h-full max-w-full transition-[filter] delay-150 duration-300 ${dimmed ? "grayscale" : ""}`}
 				>
 					<div className={`absolute inset-0 bg-zinc-300 transition-opacity duration-500 ${thumbLoaded ? "opacity-0" : "animate-pulse opacity-100"}`} />
 					<Image
@@ -131,7 +131,7 @@ function StackSlide({ pic, i, shouldLoad, isTop }: { pic: Pic; i: number; should
 }
 
 export default function Film() {
-	const [view, setView] = useState<View>("stack");
+	const [view, setView] = useState<View>("grid");
 	const [index, setIndex] = useState(0);
 	const [hovered, setHovered] = useState<number | null>(null);
 	const [now, setNow] = useState<Date | null>(null);
@@ -181,12 +181,12 @@ export default function Film() {
 					</motion.a>
 
 					<div className="horizontal gap-2">
-						<button onClick={() => setView("stack")} aria-pressed={view === "stack"} className="body outline-none">
-							<ScrambleText className={view === "stack" ? "" : "text-zinc-400 hover:text-zinc-800 transition-colors duration-300"} text={view === "stack" ? "[ stack ]" : "stack"} />
-						</button>
-						<span className="text-zinc-400">/</span>
 						<button onClick={() => setView("grid")} aria-pressed={view === "grid"} className="body outline-none">
 							<ScrambleText className={view === "grid" ? "" : "text-zinc-400 hover:text-zinc-800 transition-colors duration-300"} text={view === "grid" ? "[ grid ]" : "grid"} />
+						</button>
+						<span className="text-zinc-400">/</span>
+						<button onClick={() => setView("stack")} aria-pressed={view === "stack"} className="body outline-none">
+							<ScrambleText className={view === "stack" ? "" : "text-zinc-400 hover:text-zinc-800 transition-colors duration-300"} text={view === "stack" ? "[ stack ]" : "stack"} />
 						</button>
 					</div>
 				</div>

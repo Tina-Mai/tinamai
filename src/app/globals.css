@@ -27,7 +27,7 @@ body:has(.light-page) {
 }
 
 /* custom cursor, drawn natively by the browser (hotspot at the fingertip). !important so links,
-   buttons and Swiper can't swap in their own. Black on light pages. */
+   buttons and Swiper can't swap in their own. Black on light pages, system cursor inside .system-cursor. */
 html,
 html * {
 	cursor: url("/cursor/white.png") 4 1, auto !important;
@@ -39,6 +39,14 @@ html * {
 	cursor: url("/cursor/dark.png") 4 1, auto !important;
 	cursor: -webkit-image-set(url("/cursor/dark.png") 1x, url("/cursor/dark@2x.png") 2x) 4 1, auto !important;
 	cursor: image-set(url("/cursor/dark.png") 1x, url("/cursor/dark@2x.png") 2x) 4 1, auto !important;
+}
+.system-cursor,
+.system-cursor * {
+	cursor: auto !important;
+}
+.system-cursor :is(a[href], button),
+.system-cursor :is(a[href], button) * {
+	cursor: pointer !important;
 }
 
 @layer base {
