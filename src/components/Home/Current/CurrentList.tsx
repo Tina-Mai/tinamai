@@ -22,7 +22,7 @@ const Item2 = () => (
 const Item3 = () => (
 	<motion.li variants={animations.itemVariants}>
 		<p className="text-slate-500">03</p>
-		sometimes i write essays. other times i think about writing them and mourn that i don&apos;t have much time to write anymore.
+		sometimes i <Link text="write essays" href="/writing" />. other times i think about writing them and mourn that i don&apos;t have much time to write anymore.
 	</motion.li>
 );
 

@@ -15,8 +15,4 @@ export const socials = [
 		name: "instagram",
 		url: "https://instagram.com/tinammai/",
 	},
-	// {
-	//     name: 'resume',
-	//     url: 'https://drive.google.com/file/d/19xexoNmmLWteFOPHUy0qKGwLP92GNk0I/view?usp=sharing',
-	// },
 ];

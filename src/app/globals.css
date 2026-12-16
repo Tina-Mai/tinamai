@@ -1,6 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Xanh+Mono:ital@0;1&display=swap");
 @import url("https://use.typekit.net/usm1irf.css");
 
@@ -14,25 +13,108 @@ body {
 	background: #17131d;
 }
 
-html:has(.film-page),
-body:has(.film-page) {
-	background: #f4f2f6;
+/* light theme (35mm, essays). html and body match it so overscroll and mobile browser bars don't flash dark */
+:root {
+	--mat: color-mix(in srgb, theme("colors.dark") 90%, theme("colors.light"));
+}
+.light-page {
+	@apply bg-light text-zinc-800;
+	--mat: color-mix(in srgb, theme("colors.light") 92%, theme("colors.dark"));
+}
+html:has(.light-page),
+body:has(.light-page) {
+	background: theme("colors.light");
 }
 
-/* set by components/Global/Cursor while the custom cursor is showing. !important on every element
-   because links, buttons and libraries (like Swiper) set their own cursor, which would bring the
-   system one back over the custom one */
-html.custom-cursor,
-html.custom-cursor * {
-	cursor: none !important;
+/* custom cursor, drawn natively by the browser (hotspot at the fingertip). !important so links,
+   buttons and Swiper can't swap in their own. Black on light pages. */
+html,
+html * {
+	cursor: url("/cursor/white.png") 4 1, auto !important;
+	cursor: -webkit-image-set(url("/cursor/white.png") 1x, url("/cursor/white@2x.png") 2x) 4 1, auto !important;
+	cursor: image-set(url("/cursor/white.png") 1x, url("/cursor/white@2x.png") 2x) 4 1, auto !important;
+}
+.light-page,
+.light-page * {
+	cursor: url("/cursor/dark.png") 4 1, auto !important;
+	cursor: -webkit-image-set(url("/cursor/dark.png") 1x, url("/cursor/dark@2x.png") 2x) 4 1, auto !important;
+	cursor: image-set(url("/cursor/dark.png") 1x, url("/cursor/dark@2x.png") 2x) 4 1, auto !important;
 }
 
 @layer base {
 	.body {
-		@apply font-mono text-sm;
+		@apply font-mono text-sm tracking-normal;
 	}
 	.link {
 		@apply underline underline-offset-4 decoration-dotted decoration-slate-500 transition-colors hover:underline;
+	}
+}
+
+@layer components {
+	.essay-body {
+		@apply leading-[1.6] tracking-[-0.015em];
+	}
+	.essay-body > * + * {
+		@apply mt-4;
+	}
+	.essay-body blockquote {
+		@apply border-l border-zinc-400 pl-5 italic text-zinc-600;
+	}
+	.essay-body sup {
+		@apply pl-0.5 font-mono text-[0.7em] text-zinc-400;
+	}
+	.essay-body .footnotes {
+		@apply mt-12 border-t border-zinc-300 pt-6 text-[12px] leading-[1.5] text-zinc-500;
+	}
+	.essay-body .footnotes a {
+		@apply [overflow-wrap:anywhere];
+	}
+	.essay-body .footnotes h2 {
+		@apply sr-only;
+	}
+	.essay-body .footnotes ol {
+		@apply list-decimal space-y-2 pl-5 marker:font-mono marker:text-[10px] marker:text-zinc-400;
+	}
+	.essay-body [data-footnote-backref] {
+		@apply whitespace-nowrap font-mono text-[10px] text-zinc-400;
+	}
+	.essay-body [data-footnote-backref] svg {
+		@apply mx-px inline h-2.5 w-2.5;
+	}
+	.essay-body :is(.footnotes, .sidenote) a {
+		@apply transition-colors hover:text-zinc-900;
+	}
+	.essay-body :is(.footnotes, .sidenote) a:hover .link {
+		@apply decoration-zinc-900;
+	}
+	.essay-body .sidenote {
+		@apply hidden;
+	}
+	@screen md {
+		.essay-body .footnotes {
+			@apply hidden;
+		}
+		.essay-body [data-footnote-ref] {
+			@apply pointer-events-none;
+		}
+		.essay-body .sidenote {
+			@apply float-right clear-right -mr-[15.5rem] mb-4 mt-[0.35rem] block w-52 text-[12px] not-italic leading-[17px] text-zinc-500;
+		}
+		.essay-body .sidenote-num {
+			@apply pr-1 font-mono text-[10px] text-zinc-400;
+		}
+		.essay-body .sidenote-para {
+			@apply block pt-2;
+		}
+		.essay-body .sidenote-url {
+			@apply flex;
+		}
+		.essay-body .sidenote-url a {
+			@apply flex min-w-0;
+		}
+		.essay-body .sidenote-url .link {
+			@apply truncate;
+		}
 	}
 }
 

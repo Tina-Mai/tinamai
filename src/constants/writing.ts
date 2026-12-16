@@ -19,6 +19,7 @@ export const writing: WritingSection[] = [
 				title: "Tuesday Afternoon in a Future that Works",
 				subtitle: "Practice writing manifestos",
 				year: "2026",
+				link: "/writing/future-that-works",
 			},
 			{
 				title: "Civilizations that Self-Destruct",
@@ -31,6 +32,15 @@ export const writing: WritingSection[] = [
 				year: "2024",
 				publication: "Kernel Magazine",
 				link: "https://www.kernelmag.io/4/chaos",
+			},
+		],
+	},
+	{
+		title: "drafts",
+		pieces: [
+			{
+				title: "On memory, documenting life, etc.",
+				subtitle: "“We look at the world once, in childhood. / The rest is memory.” – Louise Gluck, “Nostos”",
 			},
 		],
 	},

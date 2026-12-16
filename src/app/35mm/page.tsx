@@ -8,8 +8,7 @@ import { EffectCards } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/effect-cards";
-import BackToHome from "@/components/Global/BackToHome";
-import Cursor from "@/components/Global/Cursor";
+import ArrowLabel from "@/components/Global/ArrowLabel";
 import ScrambleText from "@/components/Global/ScrambleText";
 import { pics } from "@/constants/35mm";
 
@@ -174,12 +173,11 @@ export default function Film() {
 	}, []);
 
 	return (
-		<div className="film-page overflow-x-clip">
-			<Cursor color="black" />
-			<div className="vertical min-h-[100dvh] w-full center-v center-h justify-between overflow-x-clip bg-light text-zinc-800 p-8 font-mono text-sm">
+		<div className="light-page overflow-x-clip">
+			<div className="vertical min-h-[100dvh] w-full center-v center-h justify-between overflow-x-clip p-8 font-mono text-sm">
 				<div className="horizontal w-full justify-between">
 					<motion.a href="/" className="body self-start" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-						<BackToHome />
+						<ArrowLabel arrow="left" text="home" />
 					</motion.a>
 
 					<div className="horizontal gap-2">

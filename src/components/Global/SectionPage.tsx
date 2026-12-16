@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { animations } from "@/constants";
-import BackToHome from "./BackToHome";
+import ArrowLabel from "./ArrowLabel";
 import ScrambleText from "./ScrambleText";
 
 // shared shell for pages like /lists and /writing
@@ -22,9 +22,9 @@ export default function SectionPage({
 	};
 
 	return (
-		<div className="flex flex-col items-start font-mono text-sm">
+		<div className="flex max-w-lg flex-col items-start font-mono text-sm">
 			<motion.a href="/" className="body pb-7" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
-				<BackToHome />
+				<ArrowLabel arrow="left" text="home" />
 			</motion.a>
 			<motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0 }} className="pb-10">
 				<ScrambleText text={title} settings={{ speed: 1, tick: 5 }} />

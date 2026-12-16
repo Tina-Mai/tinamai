@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Essay font comparison</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=Inter:wght@400&display=swap"
+		/>
+		<style>
+			* { box-sizing: border-box; margin: 0; }
+			body { background: #e8e7e8; color: #27272a; padding: 32px 16px 80px; font-family: "JetBrains Mono", monospace; }
+			.intro { font-size: 12px; color: #71717a; max-width: 540px; line-height: 1.6; padding-bottom: 40px; }
+			.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 64px 56px; max-width: 1100px; }
+			.card { max-width: 540px; }
+			.label { font-size: 12px; color: #71717a; padding-bottom: 20px; }
+			.label b { color: #27272a; font-weight: 400; }
+			.essay { font-size: 16px; line-height: 1.5; }
+			.essay .notes { font-size: 13px; line-height: 18px; }
+			h1 { font-size: 24px; font-weight: 400; line-height: 1.375; }
+			.date { padding-top: 8px; font-style: italic; color: #71717a; }
+			.body { padding-top: 24px; }
+			.body p + p { margin-top: 16px; }
+			.link { text-decoration: underline dotted #64748b; text-underline-offset: 4px; }
+			sup { font-family: "JetBrains Mono", monospace; font-size: 0.7em; color: #71717a; padding-left: 2px; }
+			.notes { margin-top: 32px; border-top: 1px solid #d4d4d8; padding-top: 16px; font-size: 13px; color: #52525b; }
+			.notes span { font-family: "JetBrains Mono", monospace; font-size: 12px; color: #71717a; padding-right: 6px; }
+		</style>
+	</head>
+	<body>
+		<p class="intro">Same text and background as the essay page. Molly’s spec is what’s live on the essay now. Ann Maria’s site asks for STK Bureau Serif, but that file 404s, so what you actually see there is Source Serif 4, smaller and tighter than ours was.</p>
+		<div class="grid" id="grid"></div>
+		<template id="sample">
+			<div class="essay">
+				<h1>Tuesday Afternoon in a Future that Works</h1>
+				<p class="date">December 2026</p>
+				<div class="body">
+					<p>
+						Dystopia is cheap. This is not to discount the accomplishments—literary and political and otherwise—of Orwell and Huxley and Zamyatin. But the conception of new dystopias is
+						cheap in the way that a smoke alarm is cheap. You should own one, but all it needs to do is notice something is burning. They point and say <em>here is a trap</em>. They do
+						not specify a world worth building instead.
+					</p>
+					<p>
+						I should make a confession: I love a good story. In <em>The Terminator</em> (1984) and <em>The Matrix</em> (1999), the robots have failed us. Twitter loves the phrase
+						“<em>x</em> will be solved”<sup>1</sup>, and a new headline announces the <span class="link">end of cybersecurity</span>.
+					</p>
+				</div>
+				<p class="notes"><span>1.</span>Bonus points if it’s “<em>x</em> will be solved in 2 years”. Extra bonus points if the answer to “How?” is just “ASI, don’t worry about it.”</p>
+			</div>
+		</template>
+		<script>
+			const fonts = [
+				["Newsreader", "'Newsreader', serif", 18, 1.6, "-0.015em", 26, "'Newsreader', serif", "molly.info · live on the essay now"],
+				["Source Serif 4", "'Source Serif 4', serif", 15.2, 1.42, "normal", 22, "'Source Serif 4', serif", "annmariaantony.com"],
+				["Source Serif 4", "'Source Serif 4', serif", 16, 1.5, "normal", 24, "'Source Serif 4', serif", "what the essay had before"],
+			];
+			const grid = document.getElementById("grid");
+			const sample = document.getElementById("sample");
+			for (const [name, family, size, leading, tracking, title, notesFamily, note] of fonts) {
+				const card = document.createElement("section");
+				card.className = "card";
+				card.innerHTML = `<p class="label"><b>${name}</b> · ${size}px / ${leading} · ${note}</p>`;
+				const essay = sample.content.cloneNode(true);
+				const root = essay.querySelector(".essay");
+				root.style.fontFamily = family;
+				root.style.fontSize = `${size}px`;
+				root.style.lineHeight = leading;
+				root.style.letterSpacing = tracking;
+				root.querySelector("h1").style.fontSize = `${title}px`;
+				root.querySelector(".notes").style.fontFamily = notesFamily;
+				card.appendChild(essay);
+				grid.appendChild(card);
+			}
+		</script>
+	</body>
+</html>
