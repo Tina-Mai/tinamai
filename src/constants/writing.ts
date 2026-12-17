@@ -16,7 +16,7 @@ export const writing: WritingSection[] = [
 		title: "essays",
 		pieces: [
 			{
-				title: "Tuesday Afternoon in a Future that Works",
+				title: "Tuesday Afternoon in a Future That Works",
 				subtitle: "Practice writing manifestos",
 				year: "2026",
 				link: "/writing/future-that-works",

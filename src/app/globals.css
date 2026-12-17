@@ -27,26 +27,28 @@ body:has(.light-page) {
 }
 
 /* custom cursor, drawn natively by the browser (hotspot at the fingertip). !important so links,
-   buttons and Swiper can't swap in their own. Black on light pages, system cursor inside .system-cursor. */
+   buttons and Swiper can't swap in their own. Black on light pages. Inside .system-cursor the browser's
+   own cursors (text beam, link hand, disabled arrow) apply untouched. */
 html,
-html * {
+html :not(.system-cursor, .system-cursor *) {
 	cursor: url("/cursor/white.png") 4 1, auto !important;
 	cursor: -webkit-image-set(url("/cursor/white.png") 1x, url("/cursor/white@2x.png") 2x) 4 1, auto !important;
 	cursor: image-set(url("/cursor/white.png") 1x, url("/cursor/white@2x.png") 2x) 4 1, auto !important;
 }
-.light-page,
-.light-page * {
+.light-page:not(.system-cursor),
+.light-page :not(.system-cursor, .system-cursor *) {
 	cursor: url("/cursor/dark.png") 4 1, auto !important;
 	cursor: -webkit-image-set(url("/cursor/dark.png") 1x, url("/cursor/dark@2x.png") 2x) 4 1, auto !important;
 	cursor: image-set(url("/cursor/dark.png") 1x, url("/cursor/dark@2x.png") 2x) 4 1, auto !important;
 }
-.system-cursor,
-.system-cursor * {
-	cursor: auto !important;
+.system-cursor {
+	cursor: auto;
 }
-.system-cursor :is(a[href], button),
-.system-cursor :is(a[href], button) * {
-	cursor: pointer !important;
+
+/* ScrambleText rewrites its text every frame. Safari drops a click if the text node under mousedown
+   is replaced before mouseup, so inside clickable things only the stable <p> is hit-tested. */
+:is(a, button, [role="button"]) .scramble > span {
+	pointer-events: none;
 }
 
 @layer base {

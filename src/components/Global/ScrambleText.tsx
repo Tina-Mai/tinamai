@@ -35,10 +35,9 @@ function ScrambleText({
 
     const { ref: scrambleRef, replay } = useScramble(scrambleSettings);
 
-    // Safari drops a click if the text node under mousedown gets replaced, so only the <p> is hit-tested
     return (
-        <p onMouseOver={replayOn ? replay : undefined} onFocus={replayOn ? replay : undefined} className={`body ${className}`}>
-            <span ref={scrambleRef} className="pointer-events-none" />
+        <p onMouseOver={replayOn ? replay : undefined} onFocus={replayOn ? replay : undefined} className={`scramble body ${className}`}>
+            <span ref={scrambleRef} />
         </p>
     );
 }

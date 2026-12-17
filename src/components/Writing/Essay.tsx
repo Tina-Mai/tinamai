@@ -26,6 +26,7 @@ const sequence: Variants = { hidden: {}, show: { transition: { staggerChildren: 
 const drop: Variants = { hidden: { opacity: 0, y: -12 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } } };
 
 export default function Essay({ title, subtitle, date, publication, cover, footer, children }: EssayProps) {
+	// relative makes the article a WebKit "selection root", so Safari's highlight stops at the column instead of the window edge
 	return (
 		<motion.article variants={sequence} initial="hidden" animate="show" className={`${serif.className} relative max-w-[34rem] text-[18px]`}>
 			<motion.div variants={drop} className="pb-8">
