@@ -108,7 +108,7 @@ html :not(.system-cursor, .system-cursor *) {
 			@apply pointer-events-none;
 		}
 		.essay-body .sidenote {
-			@apply float-right clear-right -mr-[15.5rem] mb-4 mt-[0.35rem] block w-52 text-[12px] not-italic leading-[17px] text-zinc-500;
+			@apply float-right clear-right -mr-[15.5rem] mb-4 mt-[0.35rem] block w-52 text-[12px] font-normal not-italic leading-[17px] text-zinc-500;
 		}
 		.essay-body .sidenote-num {
 			@apply pr-1 font-mono text-[10px] text-zinc-400;
