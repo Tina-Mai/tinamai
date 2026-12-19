@@ -17,14 +17,14 @@ export const writing: WritingSection[] = [
 		pieces: [
 			{
 				title: "Tuesday Afternoon in a Future That Works",
-				subtitle: "Practice writing manifestos",
+				subtitle: "A case for writing manifestos",
 				year: "2026",
 				link: "/writing/future-that-works",
 			},
 			{
-				title: "Civilizations that Self-Destruct",
-				subtitle: "Musings on society's endgames in Mérida, Mexico",
-				year: "2026",
+				title: "Kids These Days",
+				subtitle: "American exceptionalism and the phenomenon of gifted children",
+				year: "2024",
 			},
 			{
 				title: "Chaos Theory",
