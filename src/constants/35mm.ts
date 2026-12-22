@@ -36,9 +36,9 @@ interface FilmPic {
 
 export const pics: FilmPic[] = [
 	{ imgSrc: chengdu, alt: "chengdu", filmStock: "portra 400" },
-	{ imgSrc: vegetables, alt: "vegetables", filmStock: "fujifilm 400" },
+	{ imgSrc: vegetables, alt: "vegetables", filmStock: "fujifilm superia 400" },
 	{ imgSrc: backpack, alt: "backpack", filmStock: "portra 400" },
-	{ imgSrc: flyingCar, alt: "flying car", filmStock: "fujifilm 400" },
+	{ imgSrc: flyingCar, alt: "flying car", filmStock: "fujifilm superia 400" },
 	{ imgSrc: utv, alt: "utv", filmStock: "kodak gold 200" },
 	{ imgSrc: dumplings, alt: "dumplings", filmStock: "portra 400" },
 	{ imgSrc: pointReyes, alt: "point reyes", filmStock: "portra 400" },
@@ -47,7 +47,7 @@ export const pics: FilmPic[] = [
 	{ imgSrc: lab, alt: "lab", filmStock: "portra 160" },
 	{ imgSrc: neo, alt: "neo", filmStock: "portra 400" },
 	{ imgSrc: sevenSisters, alt: "seven sisters", filmStock: "kodak gold 200" },
-	{ imgSrc: market, alt: "market", filmStock: "fujifilm 400" },
+	{ imgSrc: market, alt: "market", filmStock: "fujifilm superia 400" },
 	{ imgSrc: seine, alt: "seine", filmStock: "kodak gold 200" },
 	{ imgSrc: studio, alt: "studio", filmStock: "kodak gold 200" },
 	{ imgSrc: charlotte, alt: "charlotte", filmStock: "kodak gold 200" },
